@@ -1,12 +1,7 @@
-/**
- * 插件名称: ...
- */
-
-// 1. 改成导出函数
-export default function initTerminal() { 
+// 定义主逻辑函数
+const startTerminal = () => {
     'use strict';
-
-    console.log('[战术终端] 正在初始化...');
+    console.log('[战术终端] 正在启动...');
 
     // ==========================================
     // 1. 基础依赖与环境准备
@@ -800,7 +795,13 @@ export default function initTerminal() {
             setTimeout(updateTerminalData, 200);
         });
 } else {
-        console.warn('[战术终端] 未检测到 MVU 环境，将无法自动刷新变量');
+        console.warn('[战术终端] 未检测到 MVU 环境...');
     }
 
-}
+}; // 这里结束上面的 startTerminal 函数
+
+// 导出酒馆需要的 "开关" 函数
+export const getButtonEvent = async (room, event) => {
+    // 运行主逻辑
+    startTerminal(); 
+};
