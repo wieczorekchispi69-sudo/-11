@@ -1,11 +1,9 @@
 /**
- * 插件名称: 末日房车 - 战术终端 (完整数据版)
- * 描述: 集成房车监控、身体状态、物资管理与战术地图的综合终端。
- * 数据源自《终端.txt》与《状态栏.txt》，无删减。
- * 适配: SillyTavern + MVU
+ * 插件名称: ...
  */
 
-(function () {
+// 1. 改成导出函数
+export default function initTerminal() { 
     'use strict';
 
     console.log('[战术终端] 正在初始化...');
@@ -801,8 +799,8 @@
         window.eventOn('chat_message_received', () => {
             setTimeout(updateTerminalData, 200);
         });
-    } else {
+} else {
         console.warn('[战术终端] 未检测到 MVU 环境，将无法自动刷新变量');
     }
 
-})();
+}
